@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>차량 상세·제어 (/Fleet/Detail) — Innoca FMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body h-screen [height:100dvh] overflow-hidden antialiased">
+  <div class="h-full flex flex-col overflow-hidden">
+    <!-- Top Fixed Header (64px, #0066FF Brand Blue) -->
+    <header class="shrink-0 relative z-40 h-16 w-full bg-brand-blue text-light-on-primary px-4 lg:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-primary hover:bg-white/20 transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-primary">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">local_shipping</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">INNOCA FMS</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-on-primary/30">
+          <span class="w-2 h-2 rounded-full bg-brand-mint" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">김관제 · (주)이노카로지스</span>
+        </div>
+        <a
+          href="../login/Login.html"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">로그아웃</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- App Body: Sidebar + Detail Workspace -->
+    <div class="flex-1 min-h-0 flex relative overflow-hidden lg:pl-14">
+      <div id="sidebar-backdrop" hidden class="fixed inset-0 top-16 z-30 bg-light-inverse-surface/40 lg:hidden"></div>
+
+      <!-- Left Collapsible Sidebar -->
+      <aside
+        id="app-sidebar"
+        aria-label="주 메뉴"
+        class="fixed top-16 bottom-0 left-0 z-40 w-56 lg:w-14 hover:lg:w-[174px] -translate-x-full lg:translate-x-0 bg-light-surface-container-low/80 backdrop-blur-md border-r border-light-outline-variant transition-[transform,width] duration-surface-enter ease-surface-enter flex flex-col overflow-hidden shrink-0 group"
+      >
+        <nav class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-1 px-2 py-3">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">홈</span>
+          </a>
+          <a href="../map-control/MapControl.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">관제</span>
+          </a>
+          <a href="../fleet-list/FleetList.html" aria-current="page" class="flex items-center gap-3 h-10 px-2.5 rounded bg-light-surface-variant text-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">차량</span>
+          </a>
+          <a href="../driving-log/DrivingLog.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">일지</span>
+          </a>
+          <a href="../cost-management/CostManagement.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">지출</span>
+          </a>
+          <a href="../org-management/OrgManagement.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">corporate_fare</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">조직</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">설정</span>
+          </a>
+        </nav>
+
+        <div class="shrink-0 px-2 py-2.5 border-t border-light-outline-variant bg-light-surface-container-low/90">
+          <button
+            type="button"
+            data-sidebar-refresh
+            aria-label="데이터 새로고침 (10초 자동갱신)"
+            title="데이터 새로고침 (10초 자동갱신)"
+            onclick="var ic=this.querySelector('.material-symbols-outlined');if(ic&&ic.animate){ic.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:500,easing:'ease-out'});}"
+            class="w-full flex items-center gap-3 h-9 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-lg shrink-0" aria-hidden="true">sync</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm lg:hidden lg:group-hover:inline whitespace-nowrap tabular-nums">10초 자동갱신</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Detail Content -->
+      <main class="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-6 lg:px-page-x lg:py-page-y">
+        <div class="max-w-[1440px] mx-auto flex flex-col gap-4">
+          <!-- Breadcrumb & Contextual Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center gap-2">
+                <a href="../fleet-list/FleetList.html" class="inline-flex items-center gap-1 text-light-on-surface-variant hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_back</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">차량목록</span>
+                </a>
+                <span class="text-light-on-surface-variant">/</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">차량 상세 정보 및 상태 관리</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12가 3456</h1>
+                <span id="vehicle-status-badge" class="inline-flex items-center h-6 px-3 rounded-full bg-status-driving text-on-status-driving font-label text-label-sm">주행</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">현대 포터 II 냉동탑차 · 2024년식 · 경유</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href="../map-control/MapControl.html"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-variant transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-base" aria-hidden="true">my_location</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">관제 지도에서 보기</span>
+              </a>
+              <button
+                id="open-edit-drawer-btn"
+                type="button"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-base" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">차량 정보 수정</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Telemetry KPI Strip (4 Equal Cards) -->
+          <section aria-label="핵심 텔레메트리 요약" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">실시간 속도</span>
+                <span class="material-symbols-outlined text-lg text-status-driving" aria-hidden="true">speed</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="kpi-speed" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">64 km/h</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">제한 110 km/h</span>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">금일 / 누적 주행거리</span>
+                <span class="material-symbols-outlined text-lg text-light-primary" aria-hidden="true">route</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">42.5 km</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">총 124,890 km</span>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">차량 / 단말 전압</span>
+                <span class="material-symbols-outlined text-lg text-light-secondary" aria-hidden="true">battery_charging_full</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">14.2 V</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary tabular-nums">내장 4.1 V · 정상</span>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between text-light-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">GPS 및 단말 수신</span>
+                <span class="material-symbols-outlined text-lg text-light-secondary" aria-hidden="true">satellite_alt</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">원활 (SV 11)</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">11:24:05</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Main 2-Column Responsive Workspace -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <!-- Left 2 Columns: Status Management + Telemetry Tabs -->
+            <div class="lg:col-span-2 flex flex-col gap-4">
+              <!-- Vehicle Status & Control Management Card -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4">
+                <header class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                  <div>
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">차량 상태 및 단말 제어 관리</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">관제 상태 전환, 미관제 기준 시간, 제한속도 및 단말 사용 여부를 관리합니다.</p>
+                  </div>
+                  <span id="status-save-feedback" hidden class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">상태가 반영되었습니다</span>
+                  </span>
+                </header>
+
+                <!-- Status Selector Pills -->
+                <div class="flex flex-col gap-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">현재 관제 상태 전환</span>
+                  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="차량 관제 상태 선택">
+                    <button type="button" data-status-option="주행" class="h-9 px-4 rounded-full bg-status-driving text-on-status-driving font-label text-label-md cursor-pointer">주행</button>
+                    <button type="button" data-status-option="정차" class="h-9 px-4 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-md cursor-pointer">정차</button>
+                    <button type="button" data-status-option="종료" class="h-9 px-4 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-md cursor-pointer">종료</button>
+                    <button type="button" data-status-option="이벤트" class="h-9 px-4 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-md cursor-pointer">이벤트</button>
+                    <button type="button" data-status-option="미연결" class="h-9 px-4 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-md cursor-pointer">미연결</button>
+                  </div>
+                </div>
+
+                <!-- Control Settings Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">단기 미관제 기준</span>
+                    <select class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                      <option value="24" selected>24시간 미운행 시</option>
+                      <option value="48">48시간 미운행 시</option>
+                      <option value="72">72시간 미운행 시</option>
+                    </select>
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">과속 알림 기준 (km/h)</span>
+                    <input
+                      type="number"
+                      value="110"
+                      max="250"
+                      class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                    >
+                  </label>
+
+                  <label class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">단말 사용 여부</span>
+                    <select class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                      <option value="Y" selected>사용 (정상 관제)</option>
+                      <option value="N">미사용 (휴지)</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="flex justify-end pt-2 border-t border-light-outline-variant">
+                  <button
+                    id="save-status-btn"
+                    type="button"
+                    data-component-id="button-primary"
+                    data-component-type="button"
+                    data-component-variant="primary"
+                    class="inline-flex items-center justify-center gap-2 h-9 px-5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"
+                  >
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">상태 설정 저장</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Telemetry & Maintenance Tabs Card -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-4">
+                <div role="tablist" aria-label="차량 상세 탭" class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant">
+                  <button role="tab" id="v-tab-basic" aria-selected="true" aria-controls="v-panel-basic" class="inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 border-light-primary text-light-primary cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">info</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">기본 · 위치 정보</span>
+                  </button>
+                  <button role="tab" id="v-tab-obd" aria-selected="false" aria-controls="v-panel-obd" class="inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">speed</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">OBD 센서</span>
+                  </button>
+                  <button role="tab" id="v-tab-maint" aria-selected="false" aria-controls="v-panel-maint" class="inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">build</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">정비 주기</span>
+                  </button>
+                </div>
+
+                <!-- Tab 1: 기본 · 위치 정보 -->
+                <div id="v-panel-basic" role="tabpanel" aria-labelledby="v-tab-basic" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-1 sm:col-span-2">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">현재 역지오코딩 주소</span>
+                    <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">서울특별시 강남구 테헤란로 152 (역삼동) · 37.5001°N 127.0365°E</span>
+                  </div>
+                  <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-1">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">단말 개통번호 (UNIT ID)</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">012-3456-7890</span>
+                  </div>
+                  <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-1">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">잔여 주유량</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">78 %</span>
+                  </div>
+                  <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-1">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">최근 시동 ON</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-28 08:45:12</span>
+                  </div>
+                  <div class="p-3.5 rounded bg-light-surface-container-low flex flex-col gap-1">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">최근 시동 OFF</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2026-12-27 19:18:40</span>
+                  </div>
+                </div>
+
+                <!-- Tab 2: OBD 센서 -->
+                <div id="v-panel-obd" role="tabpanel" aria-labelledby="v-tab-obd" hidden class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">RPM</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2,140 rpm</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">냉각수 온도</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">88 °C</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">엔진 부하</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">42 %</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">연료분사량</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">6.4 L/h</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">APS</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">28 %</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">TPS</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">31 %</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">토크</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">185 Nm</span>
+                  </div>
+                  <div class="p-3 rounded bg-light-surface-container-low">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant block">배기온도</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">412 °C</span>
+                  </div>
+                </div>
+
+                <!-- Tab 3: 정비 주기 -->
+                <div id="v-panel-maint" role="tabpanel" aria-labelledby="v-tab-maint" hidden class="overflow-x-auto border border-light-outline-variant rounded">
+                  <table class="w-full text-left border-collapse">
+                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                      <tr>
+                        <th class="px-4 py-2.5 font-label text-label-md text-light-on-surface">부품명</th>
+                        <th class="px-4 py-2.5 font-label text-label-md text-light-on-surface">교체기준거리</th>
+                        <th class="px-4 py-2.5 font-label text-label-md text-light-on-surface">교체후거리</th>
+                        <th class="px-4 py-2.5 font-label text-label-md text-light-on-surface">다음 교체일자</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant">
+                      <tr>
+                        <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface">엔진오일 및 필터</td>
+                        <td class="px-4 py-2.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">10,000 km</td>
+                        <td class="px-4 py-2.5 font-mono text-mono-md text-light-on-surface tabular-nums">6,420 km</td>
+                        <td class="px-4 py-2.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">2027-02-15</td>
+                      </tr>
+                      <tr>
+                        <td class="px-4 py-2.5 font-body text-body-md text-light-on-surface">브레이크 패드</td>
+                        <td class="px-4 py-2.5 font-mono text-mono-md text-light-on-surface-variant tabular-nums">30,000 km</td>
+                        <td class="px-4 py-2.5 font-mono text-mono-md text-light-tertiary tabular-nums">28,900 km</td>
+                        <td class="px-4 py-2.5 font-mono text-mono-md text-light-tertiary tabular-nums">2027-01-10</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right 1 Column: Location Preview + Registration Info -->
+            <div class="flex flex-col gap-4">
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">현재 위치 및 지오펜스</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">구역 내</span>
+                </header>
+                <div class="rounded overflow-hidden border border-light-outline-variant bg-light-surface-container">
+                  <svg viewBox="0 0 360 200" class="w-full h-44 block" role="img" aria-label="차량 위치 미니 지도">
+                    <rect width="360" height="200" fill="#EEF1F6"></rect>
+                    <path d="M0,100 L360,115 M180,0 L170,200" stroke="#FFFFFF" stroke-width="8"></path>
+                    <circle cx="185" cy="105" r="56" fill="#2C2685" fill-opacity="0.10" stroke="#2C2685" stroke-width="2" stroke-dasharray="5 3"></circle>
+                    <polyline points="60,45 120,75 185,105" fill="none" stroke="#003585" stroke-width="3.5" stroke-linecap="round"></polyline>
+                    <circle cx="185" cy="105" r="14" fill="#0735DE" fill-opacity="0.2"></circle>
+                    <circle cx="185" cy="105" r="7" fill="#0735DE" stroke="#FFFFFF" stroke-width="2"></circle>
+                    <text x="185" y="42" text-anchor="middle" fill="#2C2685" font-size="11" font-weight="700">강남 물류센터 (500m)</text>
+                  </svg>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">진입/이탈 설정: 진입 및 이탈 알림 (B)</p>
+              </article>
+
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 flex flex-col gap-3">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">차량 등록 정보</h2>
+                <dl class="divide-y divide-light-outline-variant">
+                  <div class="py-2 flex items-center justify-between gap-2">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">소속 조직</dt>
+                    <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">(주)이노카로지스 · 수도권지점</dd>
+                  </div>
+                  <div class="py-2 flex items-center justify-between gap-2">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">차량 구분 / 분류</dt>
+                    <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">법인 · 화물 (IC05)</dd>
+                  </div>
+                  <div class="py-2 flex items-center justify-between gap-2">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">긴급 알림 연락처</dt>
+                    <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">010-2345-6789</dd>
+                  </div>
+                  <div class="py-2 flex flex-col gap-1">
+                    <dt data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">관리자 메모</dt>
+                    <dd data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">냉동탑차 온도 유지 확인 및 야간 배송 전담</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Right Slide-Over Drawer (REQ-UIUX-02: 차량 정보 수정) -->
+  <div id="edit-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="edit-drawer-title" class="w-full max-w-md bg-light-surface-container-lowest h-full border-l border-light-outline-variant p-6 shadow-xl flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-5">
+        <header class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+          <h3 id="edit-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">차량 정보 조회 및 수정</h3>
+          <button type="button" id="close-edit-drawer-btn" aria-label="드로어 닫기" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container text-light-on-surface-variant cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">차량번호 *</span>
+            <input type="text" value="12가 3456" maxlength="12" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">연식 *</span>
+            <input type="text" value="2024" maxlength="4" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">긴급알림번호</span>
+            <input type="tel" value="010-2345-6789" maxlength="13" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">메모</span>
+            <textarea rows="3" maxlength="50" class="p-3 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">냉동탑차 온도 유지 확인 및 야간 배송 전담</textarea>
+          </label>
+        </form>
+      </div>
+
+      <footer class="flex items-center justify-end gap-2 pt-4 border-t border-light-outline-variant">
+        <button type="button" id="cancel-edit-drawer-btn" class="h-9 px-4 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">취소</span>
+        </button>
+        <button type="button" id="submit-edit-drawer-btn" class="h-9 px-5 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">저장하기</span>
+        </button>
+      </footer>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile Drawer
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      function toggleNav(open) {
+        if (!sidebar || !backdrop || !menuBtn) return;
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.removeAttribute('hidden');
+          menuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+      if (menuBtn) menuBtn.addEventListener('click', function () { toggleNav(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+      if (backdrop) backdrop.addEventListener('click', function () { toggleNav(false); });
+
+      // Status Selector Pills
+      var statusBadge = document.getElementById('vehicle-status-badge');
+      var kpiSpeed = document.getElementById('kpi-speed');
+      var statusStyles = {
+        '주행': { cls: 'bg-status-driving text-on-status-driving', speed: '64 km/h' },
+        '정차': { cls: 'bg-status-stop text-on-status-stop', speed: '0 km/h' },
+        '종료': { cls: 'bg-status-idle text-on-status-idle', speed: '0 km/h' },
+        '이벤트': { cls: 'bg-light-secondary text-light-on-secondary', speed: '52 km/h' },
+        '미연결': { cls: 'bg-light-surface-container-high text-light-on-surface', speed: '-- km/h' }
+      };
+
+      document.querySelectorAll('[data-status-option]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-status-option');
+          document.querySelectorAll('[data-status-option]').forEach(function (other) {
+            var ov = other.getAttribute('data-status-option');
+            if (ov === val) {
+              other.className = 'h-9 px-4 rounded-full font-label text-label-md cursor-pointer ' + statusStyles[ov].cls;
+            } else {
+              other.className = 'h-9 px-4 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:border-light-primary font-label text-label-md cursor-pointer';
+            }
+          });
+          if (statusBadge && statusStyles[val]) {
+            statusBadge.textContent = val;
+            statusBadge.className = 'inline-flex items-center h-6 px-3 rounded-full font-label text-label-sm ' + statusStyles[val].cls;
+          }
+          if (kpiSpeed && statusStyles[val]) {
+            kpiSpeed.textContent = statusStyles[val].speed;
+          }
+        });
+      });
+
+      var saveStatusBtn = document.getElementById('save-status-btn');
+      var saveFeedback = document.getElementById('status-save-feedback');
+      if (saveStatusBtn && saveFeedback) {
+        saveStatusBtn.addEventListener('click', function () {
+          saveFeedback.removeAttribute('hidden');
+        });
+      }
+
+      // Telemetry Tabs
+      var tabs = [
+        { btn: document.getElementById('v-tab-basic'), panel: document.getElementById('v-panel-basic') },
+        { btn: document.getElementById('v-tab-obd'), panel: document.getElementById('v-panel-obd') },
+        { btn: document.getElementById('v-tab-maint'), panel: document.getElementById('v-panel-maint') }
+      ];
+      tabs.forEach(function (item, idx) {
+        if (!item.btn) return;
+        item.btn.addEventListener('click', function () {
+          tabs.forEach(function (t, j) {
+            var active = idx === j;
+            t.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.btn.className = active
+              ? 'inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 border-light-primary text-light-primary cursor-pointer'
+              : 'inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface cursor-pointer';
+            if (active) t.panel.removeAttribute('hidden');
+            else t.panel.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      // Slide-over Edit Drawer
+      var editDrawer = document.getElementById('edit-drawer-backdrop');
+      var openEditBtn = document.getElementById('open-edit-drawer-btn');
+      var closeEditBtn = document.getElementById('close-edit-drawer-btn');
+      var cancelEditBtn = document.getElementById('cancel-edit-drawer-btn');
+      var submitEditBtn = document.getElementById('submit-edit-drawer-btn');
+      function closeDrawer() { if (editDrawer) editDrawer.setAttribute('hidden', ''); }
+      if (openEditBtn && editDrawer) openEditBtn.addEventListener('click', function () { editDrawer.removeAttribute('hidden'); });
+      if (closeEditBtn) closeEditBtn.addEventListener('click', closeDrawer);
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', closeDrawer);
+      if (submitEditBtn) submitEditBtn.addEventListener('click', closeDrawer);
+    })();
+  </script>
+</body>
+</html>

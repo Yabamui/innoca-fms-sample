@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조직관리 (/Mng) — Innoca FMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body h-screen [height:100dvh] overflow-hidden antialiased">
+  <div class="h-full flex flex-col overflow-hidden">
+    <!-- Top Fixed Header (64px, #0066FF Brand Blue) -->
+    <header class="shrink-0 relative z-40 h-16 w-full bg-brand-blue text-light-on-primary px-4 lg:px-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="메뉴 열기"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-primary hover:bg-white/20 transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-primary">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">local_shipping</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">INNOCA FMS</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-light-on-primary/30">
+          <span class="w-2 h-2 rounded-full bg-brand-mint" aria-hidden="true"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">김관제 · (주)이노카로지스</span>
+        </div>
+        <a
+          href="../login/Login.html"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center gap-1.5 h-8 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-base" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">로그아웃</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- App Body: Sidebar + Org Workspace -->
+    <div class="flex-1 min-h-0 flex relative overflow-hidden lg:pl-14">
+      <div id="sidebar-backdrop" hidden class="fixed inset-0 top-16 z-30 bg-light-inverse-surface/40 lg:hidden"></div>
+
+      <!-- Left Collapsible Sidebar -->
+      <aside
+        id="app-sidebar"
+        aria-label="주 메뉴"
+        class="fixed top-16 bottom-0 left-0 z-40 w-56 lg:w-14 hover:lg:w-[174px] -translate-x-full lg:translate-x-0 bg-light-surface-container-low/80 backdrop-blur-md border-r border-light-outline-variant transition-[transform,width] duration-surface-enter ease-surface-enter flex flex-col overflow-hidden shrink-0 group"
+      >
+        <nav class="flex-1 min-h-0 overflow-y-auto overscroll-contain flex flex-col gap-1 px-2 py-3">
+          <a href="../home-dashboard/HomeDashboard.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">홈</span>
+          </a>
+          <a href="../map-control/MapControl.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">map</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">관제</span>
+          </a>
+          <a href="../fleet-list/FleetList.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">차량</span>
+          </a>
+          <a href="../driving-log/DrivingLog.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">일지</span>
+          </a>
+          <a href="../cost-management/CostManagement.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">지출</span>
+          </a>
+          <a href="OrgManagement.html" aria-current="page" class="flex items-center gap-3 h-10 px-2.5 rounded bg-light-surface-variant text-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">corporate_fare</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">조직</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 h-10 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg lg:hidden lg:group-hover:inline whitespace-nowrap">설정</span>
+          </a>
+        </nav>
+
+        <div class="shrink-0 px-2 py-2.5 border-t border-light-outline-variant bg-light-surface-container-low/90">
+          <button
+            type="button"
+            data-sidebar-refresh
+            aria-label="데이터 새로고침 (10초 자동갱신)"
+            title="데이터 새로고침 (10초 자동갱신)"
+            onclick="var ic=this.querySelector('.material-symbols-outlined');if(ic&&ic.animate){ic.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:500,easing:'ease-out'});}"
+            class="w-full flex items-center gap-3 h-9 px-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <span class="material-symbols-outlined text-lg shrink-0" aria-hidden="true">sync</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm lg:hidden lg:group-hover:inline whitespace-nowrap tabular-nums">10초 자동갱신</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Organization Management Content -->
+      <main class="flex-1 min-w-0 h-full overflow-y-auto p-4 sm:p-6 lg:px-page-x lg:py-page-y pb-24">
+        <div class="max-w-[1440px] mx-auto flex flex-col gap-5">
+          <!-- Org Sub-Navigation Tabs (5종) -->
+          <nav aria-label="조직 하위 메뉴" data-component-id="tabs-default" data-component-type="tabs" data-component-variant="default" class="flex items-center gap-1 border-b border-light-outline-variant overflow-x-auto">
+            <button type="button" data-org-tab="company" class="org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">회사관리</span>
+            </button>
+            <button type="button" data-org-tab="branch" class="org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">지점관리</span>
+            </button>
+            <button type="button" data-org-tab="agent" class="org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">대리점관리</span>
+            </button>
+            <button type="button" data-org-tab="user" aria-current="page" class="org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-light-primary text-light-primary whitespace-nowrap transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">사용자관리</span>
+            </button>
+            <button type="button" data-org-tab="bt" class="org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap transition-colors cursor-pointer">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">블루투스관리</span>
+            </button>
+          </nav>
+
+          <!-- View 1: 사용자관리 / 지점관리 / 대리점관리 / 블루투스관리 (Table View) -->
+          <section id="org-table-section" class="flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-baseline gap-3">
+                <h1 id="org-view-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">사용자관리</h1>
+                <span id="org-total-count" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">총 6명</span>
+              </div>
+
+              <button
+                id="open-create-org-btn"
+                type="button"
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                class="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">신규 등록</span>
+              </button>
+            </div>
+
+            <!-- Full-Width Search Bar -->
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-4 text-light-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input
+                id="org-search-input"
+                type="search"
+                aria-label="조직 검색"
+                placeholder="구분, 등급, 지점명, 대리점명, 아이디, 사용자 이름, 연락처를 검색할 수 있습니다"
+                class="w-full h-12 pl-11 pr-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+              />
+            </div>
+
+            <!-- Desktop Dynamic Table -->
+            <div class="hidden md:block bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead id="org-table-head"></thead>
+                  <tbody id="org-table-body" class="divide-y divide-light-outline-variant"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Mobile Card List (<md) -->
+            <div id="org-mobile-list" class="md:hidden flex flex-col gap-3"></div>
+          </section>
+
+          <!-- View 2: 회사관리 (Single Form Card View per spec) -->
+          <section id="org-company-section" hidden class="flex flex-col gap-5">
+            <div class="flex flex-col gap-0.5">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">회사관리</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">회사 기본 정보와 주소를 관리합니다.</p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg flex flex-col">
+              <form id="company-form" class="p-6 flex flex-col gap-6" novalidate>
+                <fieldset class="flex flex-col gap-4">
+                  <legend class="w-full font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-3 mb-1">기본 정보</legend>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-name" class="font-label text-label-md text-light-on-surface">회사명 <span class="text-light-error">*</span></label>
+                      <input id="co-name" type="text" maxlength="15" value="(주)이노카로지스" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-code" class="font-label text-label-md text-light-on-surface">회사코드</label>
+                      <input id="co-code" type="text" readonly value="INNOCA-001" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface-variant" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-bizno" class="font-label text-label-md text-light-on-surface">사업자등록번호 <span class="text-light-error">*</span></label>
+                      <input id="co-bizno" type="text" value="120-88-45102" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-hp" class="font-label text-label-md text-light-on-surface">연락처 <span class="text-light-error">*</span></label>
+                      <input id="co-hp" type="tel" value="02-555-8800" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-tel" class="font-label text-label-md text-light-on-surface">추가연락처</label>
+                      <input id="co-tel" type="tel" value="010-2345-6789" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-email" class="font-label text-label-md text-light-on-surface">이메일 <span class="text-light-error">*</span></label>
+                      <input id="co-email" type="email" maxlength="30" value="admin@innoca-logis.co.kr" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="flex flex-col gap-4">
+                  <legend class="w-full font-title text-title-md text-light-on-surface border-b border-light-outline-variant pb-3 mb-1">주소 정보</legend>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2 xl:col-span-2 flex flex-col gap-1.5">
+                      <label for="co-addr" class="font-label text-label-md text-light-on-surface">회사주소 <span class="text-light-error">*</span></label>
+                      <div class="flex gap-2">
+                        <input id="co-addr" type="text" readonly value="서울특별시 강남구 테헤란로 152 (역삼동)" class="flex-1 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                        <button id="co-addr-btn" type="button" class="h-10 px-4 rounded bg-light-surface-container border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-variant cursor-pointer shrink-0">주소 검색</button>
+                      </div>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="co-zip" class="font-label text-label-md text-light-on-surface">우편번호</label>
+                      <input id="co-zip" type="text" readonly value="06236" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface-variant" />
+                    </div>
+                    <div class="sm:col-span-2 xl:col-span-3 flex flex-col gap-1.5">
+                      <label for="co-addr-dt" class="font-label text-label-md text-light-on-surface">상세주소</label>
+                      <input id="co-addr-dt" type="text" maxlength="40" value="강남파이낸스센터 14층" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface" />
+                    </div>
+                  </div>
+                </fieldset>
+              </form>
+              <div class="px-6 py-4 border-t border-light-outline-variant bg-light-surface-container-low rounded-b-lg flex flex-wrap items-center justify-between gap-3">
+                <p class="font-body text-body-sm text-light-on-surface-variant"><span class="text-light-error">*</span> 표시는 필수 입력 항목입니다.</p>
+                <button id="save-company-btn" type="button" class="h-10 px-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer">저장</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Right Slide-Over Drawer: 사용자 / 지점 / 대리점 / 블루투스 상세 -->
+  <div id="org-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex justify-end">
+    <aside
+      id="org-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="org-drawer-title"
+      class="w-full max-w-lg h-full bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col justify-between overflow-y-auto"
+    >
+      <div class="p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-4">
+          <div class="flex flex-col gap-0.5">
+            <h2 id="org-drawer-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">사용자 정보 조회</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">조직 소속, 권한 등급 및 계정 정보를 관리합니다.</p>
+          </div>
+          <button id="close-org-drawer-btn" type="button" aria-label="슬라이더 닫기" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="org-drawer-form" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="u-type" class="font-label text-label-md text-light-on-surface">구분 <span class="text-light-error">*</span></label>
+              <select id="u-type" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option value="회사">회사 (C)</option>
+                <option value="지점">지점 (B)</option>
+                <option value="대리점">대리점 (A)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="u-grade" class="font-label text-label-md text-light-on-surface">등급 <span class="text-light-error">*</span></label>
+              <select id="u-grade" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option value="회사관리자">회사관리자</option>
+                <option value="지점관리자">지점관리자</option>
+                <option value="대리점관리자">대리점관리자</option>
+                <option value="지출관리자">지출관리자</option>
+                <option value="일반사용자">일반사용자</option>
+                <option value="고정기사">고정기사</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="u-branch" class="font-label text-label-md text-light-on-surface">지점명</label>
+              <select id="u-branch" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option value="본사">본사</option>
+                <option value="수도권지점">수도권지점</option>
+                <option value="영남지점">영남지점</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="u-agent" class="font-label text-label-md text-light-on-surface">대리점명</label>
+              <select id="u-agent" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option value="-">-</option>
+                <option value="강남대리점">강남대리점</option>
+                <option value="인천대리점">인천대리점</option>
+                <option value="부산센터">부산센터</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="u-id" class="font-label text-label-md text-light-on-surface">아이디 <span class="text-light-error">*</span></label>
+            <div class="flex gap-2">
+              <input id="u-id" type="text" maxlength="20" value="kimgwanje" class="flex-1 h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface" />
+              <button id="u-id-check-btn" type="button" class="h-10 px-4 rounded bg-light-surface-container border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-variant cursor-pointer shrink-0">중복확인</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="u-name" class="font-label text-label-md text-light-on-surface">사용자 <span class="text-light-error">*</span></label>
+              <input id="u-name" type="text" maxlength="15" value="김관제" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface" />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="u-hp" class="font-label text-label-md text-light-on-surface">연락처 <span class="text-light-error">*</span></label>
+              <input id="u-hp" type="tel" value="010-2345-6789" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1.5">
+              <label for="u-render" class="font-label text-label-md text-light-on-surface">데이터 표시주기 <span class="text-light-error">*</span></label>
+              <select id="u-render" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option value="60">60초</option>
+                <option value="30">30초</option>
+                <option value="10">10초</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="u-refresh" class="font-label text-label-md text-light-on-surface">화면갱신주기 <span class="text-light-error">*</span></label>
+              <select id="u-refresh" class="h-10 px-3 rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface">
+                <option value="10">10초</option>
+                <option value="30">30초</option>
+                <option value="60">60초</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="p-6 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-2">
+        <button id="reset-pw-btn" type="button" class="h-10 px-4 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:bg-light-surface-container cursor-pointer">비밀번호 초기화</button>
+        <div class="flex items-center gap-2">
+          <button id="cancel-org-drawer-btn" type="button" class="h-10 px-4 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface hover:bg-light-surface-container cursor-pointer">취소</button>
+          <button id="save-org-drawer-btn" type="button" class="h-10 px-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">저장하기</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="org-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-toast-surface text-on-toast-surface flex items-center gap-2 shadow-lg">
+    <span class="material-symbols-outlined text-base text-brand-mint" aria-hidden="true">check_circle</span>
+    <span id="org-toast-msg" data-design-text-token="label-md" class="font-label text-label-md">처리되었습니다.</span>
+  </div>
+
+  <script>
+    (function () {
+      const users = [
+        { no: 1, type: '회사', grade: '회사관리자', branch: '본사', agent: '-', id: 'kimgwanje', name: '김관제', hp: '010-2345-6789', date: '2025-03-10' },
+        { no: 2, type: '지점', grade: '지점관리자', branch: '수도권지점', agent: '-', id: 'park_cap', name: '박수석', hp: '010-4112-8890', date: '2025-04-02' },
+        { no: 3, type: '대리점', grade: '대리점관리자', branch: '수도권지점', agent: '강남대리점', id: 'lee_gn', name: '이강남', hp: '010-9981-3342', date: '2025-05-19' },
+        { no: 4, type: '회사', grade: '지출관리자', branch: '본사', agent: '-', id: 'jung_fin', name: '정회계', hp: '010-7721-1029', date: '2025-06-11' },
+        { no: 5, type: '대리점', grade: '고정기사', branch: '수도권지점', agent: '인천대리점', id: 'choi_drv', name: '최운행', hp: '010-3320-4418', date: '2025-08-22' },
+        { no: 6, type: '지점', grade: '일반사용자', branch: '영남지점', agent: '-', id: 'han_yn', name: '한영남', hp: '010-5002-9914', date: '2025-11-04' }
+      ];
+
+      const branches = [
+        { no: 1, name: '수도권지점', bizno: '120-88-45103', email: 'capital@innoca-logis.co.kr', hp: '02-555-8810', tel: '010-4112-8890', date: '2025-03-15' },
+        { no: 2, name: '영남지점', bizno: '120-88-45104', email: 'yeongnam@innoca-logis.co.kr', hp: '051-777-2100', tel: '010-5002-9914', date: '2025-04-08' }
+      ];
+
+      const agents = [
+        { no: 1, branch: '수도권지점', name: '강남대리점', bizno: '211-86-19201', email: 'gangnam@innoca-logis.co.kr', hp: '02-512-3300', tel: '010-9981-3342', date: '2025-05-01' },
+        { no: 2, branch: '수도권지점', name: '인천대리점', bizno: '131-86-44021', email: 'incheon@innoca-logis.co.kr', hp: '032-880-1200', tel: '010-3320-4418', date: '2025-05-12' },
+        { no: 3, branch: '영남지점', name: '부산센터', bizno: '605-86-77310', email: 'busan@innoca-logis.co.kr', hp: '051-440-9000', tel: '010-7721-1029', date: '2025-06-20' }
+      ];
+
+      const bluetooths = [
+        { no: 1, conn: '연결', bt: 'INNOCA-BT-1042', org: '수도권지점 · 인천대리점', user: '최운행', dept: '배송1팀', first: '2026-08-22 09:10:00', last: '2026-12-28 11:21:05' },
+        { no: 2, conn: '미연결', bt: 'INNOCA-BT-1089', org: '영남지점 · 부산센터', user: '-', dept: '-', first: '2026-09-01 14:00:00', last: '2026-12-10 17:45:12' }
+      ];
+
+      const gradeBadgeMap = {
+        '회사관리자': 'bg-light-primary text-light-on-primary',
+        '지점관리자': 'bg-light-surface-variant text-light-primary',
+        '대리점관리자': 'bg-light-secondary-container text-light-on-secondary-container',
+        '지출관리자': 'bg-status-stop text-on-status-stop',
+        '일반사용자': 'bg-light-surface-container text-light-on-surface',
+        '고정기사': 'bg-light-secondary text-light-on-secondary'
+      };
+
+      let activeTab = 'user';
+      let searchQuery = '';
+
+      const tableSection = document.getElementById('org-table-section');
+      const companySection = document.getElementById('org-company-section');
+      const viewTitle = document.getElementById('org-view-title');
+      const totalCountEl = document.getElementById('org-total-count');
+      const createBtn = document.getElementById('open-create-org-btn');
+      const searchInput = document.getElementById('org-search-input');
+      const tableHead = document.getElementById('org-table-head');
+      const tableBody = document.getElementById('org-table-body');
+      const mobileList = document.getElementById('org-mobile-list');
+      const drawerBackdrop = document.getElementById('org-drawer-backdrop');
+      const drawerTitle = document.getElementById('org-drawer-title');
+      const toastEl = document.getElementById('org-toast');
+      const toastMsg = document.getElementById('org-toast-msg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(window.__orgToastTimer);
+        window.__orgToastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
+
+      function renderView() {
+        const q = searchQuery.trim().toLowerCase();
+        if (activeTab === 'company') {
+          tableSection.hidden = true;
+          companySection.hidden = false;
+          return;
+        }
+        tableSection.hidden = false;
+        companySection.hidden = true;
+        createBtn.hidden = activeTab === 'bt';
+
+        if (activeTab === 'user') {
+          viewTitle.textContent = '사용자관리';
+          searchInput.placeholder = '구분, 등급, 지점명, 대리점명, 아이디, 사용자 이름, 연락처를 검색할 수 있습니다';
+          const list = users.filter((u) => !q || u.name.toLowerCase().includes(q) || u.id.toLowerCase().includes(q) || u.branch.toLowerCase().includes(q) || u.grade.toLowerCase().includes(q));
+          totalCountEl.textContent = `총 ${list.length}명`;
+          tableHead.innerHTML = `
+            <tr class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-16">번호</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-20">구분</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-32">등급</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">지점명</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">대리점명</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">아이디</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">사용자</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">연락처</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-32">등록일</th>
+            </tr>`;
+          tableBody.innerHTML = list.map((u) => `
+            <tr data-user-id="${u.id}" class="hover:bg-light-surface-container-low transition-colors cursor-pointer">
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${u.no}</td>
+              <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">${u.type}</td>
+              <td class="py-3.5 px-4"><span class="inline-flex items-center h-6 px-2.5 rounded-full font-label text-label-sm ${gradeBadgeMap[u.grade] || ''}">${u.grade}</span></td>
+              <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">${u.branch}</td>
+              <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface-variant">${u.agent}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-primary">${u.id}</td>
+              <td class="py-3.5 px-4 font-body text-body-md text-light-on-surface">${u.name}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${u.hp}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${u.date}</td>
+            </tr>`).join('');
+          mobileList.innerHTML = list.map((u) => `
+            <article data-user-id="${u.id}" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="font-title text-title-md text-light-on-surface">${u.name}</span>
+                  <span class="inline-flex items-center h-6 px-2.5 rounded-full font-label text-label-sm ${gradeBadgeMap[u.grade] || ''}">${u.grade}</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${u.type}</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${u.branch} · ${u.agent}</p>
+              <div class="flex items-center justify-between font-mono text-mono-md text-light-on-surface-variant pt-1 border-t border-light-outline-variant tabular-nums">
+                <span class="text-light-primary">${u.id}</span>
+                <span>${u.hp}</span>
+              </div>
+            </article>`).join('');
+        } else if (activeTab === 'branch') {
+          viewTitle.textContent = '지점관리';
+          searchInput.placeholder = '지점명, 사업자등록번호, 이메일, 연락처를 검색할 수 있습니다';
+          totalCountEl.textContent = `총 ${branches.length}개`;
+          tableHead.innerHTML = `
+            <tr class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-16">번호</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">지점명</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">사업자등록번호</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">이메일</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">연락처</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">추가연락처</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-32">등록일</th>
+            </tr>`;
+          tableBody.innerHTML = branches.map((b) => `
+            <tr class="hover:bg-light-surface-container-low transition-colors cursor-pointer">
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${b.no}</td>
+              <td class="py-3.5 px-4 font-body text-body-md text-light-primary">${b.name}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums">${b.bizno}</td>
+              <td class="py-3.5 px-4 font-body text-body-md">${b.email}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums">${b.hp}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums">${b.tel}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${b.date}</td>
+            </tr>`).join('');
+          mobileList.innerHTML = branches.map((b) => `
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1.5">
+              <span class="font-title text-title-md text-light-primary">${b.name}</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${b.bizno} · ${b.hp}</span>
+            </article>`).join('');
+        } else if (activeTab === 'agent') {
+          viewTitle.textContent = '대리점관리';
+          searchInput.placeholder = '지점명, 대리점명, 사업자등록번호, 이메일, 연락처를 검색할 수 있습니다';
+          totalCountEl.textContent = `총 ${agents.length}개`;
+          tableHead.innerHTML = `
+            <tr class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-16">번호</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">지점명</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">대리점명</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">사업자등록번호</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">이메일</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">연락처</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">추가연락처</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-32">등록일</th>
+            </tr>`;
+          tableBody.innerHTML = agents.map((a) => `
+            <tr class="hover:bg-light-surface-container-low transition-colors cursor-pointer">
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${a.no}</td>
+              <td class="py-3.5 px-4 font-body text-body-md">${a.branch}</td>
+              <td class="py-3.5 px-4 font-body text-body-md text-light-primary">${a.name}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums">${a.bizno}</td>
+              <td class="py-3.5 px-4 font-body text-body-md">${a.email}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums">${a.hp}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md tabular-nums">${a.tel}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${a.date}</td>
+            </tr>`).join('');
+          mobileList.innerHTML = agents.map((a) => `
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1.5">
+              <span class="font-title text-title-md text-light-primary">${a.name}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">${a.branch} · ${a.hp}</span>
+            </article>`).join('');
+        } else if (activeTab === 'bt') {
+          viewTitle.textContent = '블루투스관리';
+          searchInput.placeholder = '연결여부, 블루투스 이름, 소속 조직, 사용자 이름, 부서를 검색할 수 있습니다';
+          totalCountEl.textContent = `총 ${bluetooths.length}건`;
+          tableHead.innerHTML = `
+            <tr class="bg-light-surface-container-low border-b border-light-outline-variant text-light-on-surface-variant">
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-16">번호</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md w-24">연결여부</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">블루투스</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">소속 조직</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">사용자</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">부서</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">최초연결일시</th>
+              <th scope="col" class="py-3.5 px-4 font-label text-label-md">최종수신일시</th>
+            </tr>`;
+          tableBody.innerHTML = bluetooths.map((bt) => `
+            <tr class="hover:bg-light-surface-container-low transition-colors cursor-pointer">
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${bt.no}</td>
+              <td class="py-3.5 px-4"><span class="inline-flex items-center h-6 px-2.5 rounded-full font-label text-label-sm ${bt.conn === '연결' ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-error-container text-light-on-error-container'}">${bt.conn}</span></td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-primary">${bt.bt}</td>
+              <td class="py-3.5 px-4 font-body text-body-md">${bt.org}</td>
+              <td class="py-3.5 px-4 font-body text-body-md">${bt.user}</td>
+              <td class="py-3.5 px-4 font-body text-body-md">${bt.dept}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${bt.first}</td>
+              <td class="py-3.5 px-4 font-mono text-mono-md text-light-on-surface-variant tabular-nums">${bt.last}</td>
+            </tr>`).join('');
+          mobileList.innerHTML = bluetooths.map((bt) => `
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-title-md text-light-primary">${bt.bt}</span>
+                <span class="inline-flex items-center h-6 px-2.5 rounded-full font-label text-label-sm ${bt.conn === '연결' ? 'bg-light-secondary text-light-on-secondary' : 'bg-light-error-container text-light-on-error-container'}">${bt.conn}</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant">${bt.org} · ${bt.user}</span>
+            </article>`).join('');
+        }
+
+        document.querySelectorAll('[data-user-id]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const u = users.find((item) => item.id === el.getAttribute('data-user-id'));
+            if (u) {
+              drawerTitle.textContent = '사용자 정보 조회';
+              document.getElementById('u-type').value = u.type;
+              document.getElementById('u-grade').value = u.grade;
+              document.getElementById('u-branch').value = u.branch;
+              document.getElementById('u-agent').value = u.agent;
+              document.getElementById('u-id').value = u.id;
+              document.getElementById('u-name').value = u.name;
+              document.getElementById('u-hp').value = u.hp;
+              drawerBackdrop.hidden = false;
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.org-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-org-tab');
+          document.querySelectorAll('.org-tab-btn').forEach((b) => {
+            const selected = b === btn;
+            b.setAttribute('aria-current', selected ? 'page' : 'false');
+            b.className = selected
+              ? 'org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-light-primary text-light-primary whitespace-nowrap transition-colors cursor-pointer'
+              : 'org-tab-btn inline-flex items-center h-10 px-4 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap transition-colors cursor-pointer';
+          });
+          renderView();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderView();
+      });
+
+      createBtn.addEventListener('click', () => {
+        drawerTitle.textContent = '사용자 신규 등록';
+        document.getElementById('u-id').value = '';
+        document.getElementById('u-name').value = '';
+        document.getElementById('u-hp').value = '';
+        drawerBackdrop.hidden = false;
+      });
+
+      document.getElementById('close-org-drawer-btn').addEventListener('click', () => { drawerBackdrop.hidden = true; });
+      document.getElementById('cancel-org-drawer-btn').addEventListener('click', () => { drawerBackdrop.hidden = true; });
+      drawerBackdrop.addEventListener('click', (e) => { if (e.target === drawerBackdrop) drawerBackdrop.hidden = true; });
+      document.getElementById('save-org-drawer-btn').addEventListener('click', () => {
+        drawerBackdrop.hidden = true;
+        showToast('조직 사용자 정보가 저장되었습니다.');
+      });
+      document.getElementById('u-id-check-btn').addEventListener('click', () => showToast('사용 가능한 아이디입니다.'));
+      document.getElementById('reset-pw-btn').addEventListener('click', () => showToast('임시 비밀번호로 초기화되었습니다.'));
+      document.getElementById('save-company-btn').addEventListener('click', () => showToast('회사 정보가 저장되었습니다.'));
+      document.getElementById('co-addr-btn').addEventListener('click', () => showToast('주소 검색 팝업을 실행합니다.'));
+
+      // Mobile sidebar toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const sidebar = document.getElementById('app-sidebar');
+      const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+      function toggleSidebar(forceClose) {
+        const isOpen = forceClose ? false : sidebar.classList.contains('-translate-x-full');
+        sidebar.classList.toggle('-translate-x-full', !isOpen);
+        sidebarBackdrop.hidden = !isOpen;
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+      mobileMenuBtn.addEventListener('click', () => toggleSidebar(false));
+      sidebarBackdrop.addEventListener('click', () => toggleSidebar(true));
+
+      renderView();
+    })();
+  </script>
+</body>
+</html>

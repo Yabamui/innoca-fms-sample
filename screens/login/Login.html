@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 (/) — Innoca FMS</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body h-screen [height:100dvh] overflow-hidden antialiased">
+  <div class="h-full flex flex-col overflow-hidden">
+    <!-- Top Fixed Header (64px) — Auth Shell (#0066FF Brand Blue) -->
+    <header class="shrink-0 relative z-40 h-16 w-full bg-brand-blue text-light-on-primary px-4 lg:px-6 flex items-center justify-between">
+      <a href="Login.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-lowest text-light-primary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">local_shipping</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-primary tracking-tight">INNOCA FMS</span>
+      </a>
+
+      <button id="open-notice-btn" type="button" aria-label="공지사항 열기" class="inline-flex items-center gap-2 h-9 px-3.5 rounded-full bg-light-surface-container-lowest hover:bg-light-surface-container text-light-primary transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-lg" aria-hidden="true">campaign</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">공지사항</span>
+      </button>
+    </header>
+
+    <!-- Hero / Centered Login Card -->
+    <main class="flex-1 min-h-0 relative overflow-hidden">
+      <!-- Subtle Vector Route Grid Backdrop -->
+      <svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-30" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+        <path d="M-40 160 L340 160 L520 340 L940 340 L1320 140" fill="none" stroke="#DEE2F5" stroke-width="2"></path>
+        <path d="M-40 540 L280 540 L480 340 L840 560 L1320 560" fill="none" stroke="#DEE2F5" stroke-width="2"></path>
+        <circle cx="340" cy="160" r="6" fill="#0066FF" opacity="0.35"></circle>
+        <circle cx="520" cy="340" r="8" fill="#0EC292" opacity="0.4"></circle>
+        <circle cx="940" cy="340" r="6" fill="#0066FF" opacity="0.35"></circle>
+      </svg>
+
+      <div id="login-scroll-area" class="relative z-10 h-full overflow-y-auto overscroll-contain flex flex-col p-4 sm:p-6 [@media(max-height:760px)]:p-3">
+      <section aria-label="로그인 폼" class="m-auto w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-7 sm:p-10 [@media(max-height:820px)]:p-6 flex flex-col gap-6 [@media(max-height:820px)]:gap-4 shadow-sm">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center text-center gap-2">
+          <div class="inline-flex items-center justify-center w-12 h-12 [@media(max-height:820px)]:w-10 [@media(max-height:820px)]:h-10 rounded-md bg-brand-blue text-light-on-primary">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">local_shipping</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Fleet Management System Login</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">K-FMS 통합 차량 매니지먼트 관제 시스템</p>
+          </div>
+        </div>
+
+        <!-- Login Form (No CAPTCHA, No SSO) -->
+        <form id="login-form" class="flex flex-col gap-4 [@media(max-height:820px)]:gap-3" novalidate>
+          <div class="flex flex-col gap-1.5">
+            <label for="login-company" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">회사코드</label>
+            <input id="login-company" name="companyCode" type="text" autocomplete="organization" placeholder="회사코드를 입력하세요" value="INNOCA-001" class="h-12 [@media(max-height:820px)]:h-10 px-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="login-id" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">아이디</label>
+            <input id="login-id" name="userId" type="text" autocomplete="username" placeholder="아이디를 입력하세요" value="kimgwanje" class="h-12 [@media(max-height:820px)]:h-10 px-4 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="login-pw" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">비밀번호</label>
+            <div class="relative flex items-center">
+              <input id="login-pw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요" value="Innoca2026!" class="w-full h-12 [@media(max-height:820px)]:h-10 pl-4 pr-11 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-pw-btn" type="button" aria-label="비밀번호 보기" class="absolute right-3 w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span id="toggle-pw-icon" class="material-symbols-outlined text-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="save-id-chk" name="saveId" type="checkbox" checked class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">아이디 저장</span>
+            </label>
+          </div>
+
+          <p id="login-error-msg" hidden role="alert" class="font-body text-body-sm text-light-error bg-light-error-container px-3 py-2 rounded">
+            회사코드, 아이디, 비밀번호를 모두 입력해 주세요.
+          </p>
+
+          <a id="login-submit-btn" href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-12 [@media(max-height:820px)]:h-10 w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer mt-1">
+            로그인
+          </a>
+
+          <div class="flex items-center justify-center gap-3 pt-1">
+            <a id="open-pwd-btn" href="#forgot-password" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary hover:underline transition-colors">비밀번호 찾기</a>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <a id="open-unlock-btn" href="#unlock-account" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary hover:underline transition-colors">계정 잠금 해제</a>
+          </div>
+        </form>
+      </section>
+      </div>
+    </main>
+
+    <!-- Login Footer -->
+    <footer class="shrink-0 bg-light-surface-container-low border-t border-light-outline-variant px-4 lg:px-6 py-3 sm:py-4">
+      <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
+        <div class="flex flex-col gap-1 text-light-on-surface-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">(주)이노카 · 고객센터 1599-2737 · gps@innoca.com</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm">사업자등록번호 605-86-38421 · 통신판매업신고 제2024-서울강남-01842호</p>
+        </div>
+
+        <nav aria-label="푸터 링크" class="flex flex-wrap items-center gap-4 text-light-on-surface-variant">
+          <button id="open-privacy-btn" type="button" class="font-label text-label-md hover:text-light-primary transition-colors cursor-pointer">개인정보처리방침</button>
+          <a href="#store" id="footer-store-link" class="font-label text-label-md hover:text-light-primary transition-colors">스마트스토어</a>
+          <a href="#blog" id="footer-blog-link" class="font-label text-label-md hover:text-light-primary transition-colors">공식 블로그</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Notice Modal -->
+  <div id="notice-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="notice-modal-title" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="notice-modal-title" class="font-title text-title-lg text-light-on-surface">공지사항</h2>
+        <button id="close-notice-btn" type="button" aria-label="닫기" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <article class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center h-5 px-2 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">긴급</span>
+            <h3 class="font-title text-title-md text-light-on-surface">연말 시스템 정기 점검 안내</h3>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">2026-12-31 02:00 ~ 04:00 (2시간) 동안 관제 서버 정기 점검이 진행됩니다.</p>
+        </article>
+        <article class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <h3 class="font-title text-title-md text-light-on-surface">동절기 단말기 배터리 점검 권고</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">한파로 인한 시동 전압 저하 시 미관제 알림이 발생할 수 있으니 단말 상태를 확인해 주세요.</p>
+        </article>
+      </div>
+      <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="notice-hide-today-chk" type="checkbox" class="w-4 h-4 rounded border-light-outline text-light-primary focus:ring-light-primary cursor-pointer">
+          <span class="font-body text-body-sm text-light-on-surface-variant">오늘 하루 보지 않기</span>
+        </label>
+        <button id="confirm-notice-btn" type="button" class="h-9 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Reset Modal -->
+  <div id="pwd-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="pwd-modal-title" class="font-title text-title-lg text-light-on-surface">비밀번호 찾기</h2>
+        <button id="close-pwd-btn" type="button" aria-label="닫기" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Step 1: Verify Account -->
+      <div id="pwd-step-1" class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label for="reset-company" class="font-label text-label-md text-light-on-surface">회사코드</label>
+          <input id="reset-company" type="text" placeholder="회사코드 입력" class="h-10 px-3 rounded border border-light-outline-variant font-mono text-mono-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="reset-id" class="font-label text-label-md text-light-on-surface">아이디</label>
+          <input id="reset-id" type="text" placeholder="아이디 입력" class="h-10 px-3 rounded border border-light-outline-variant font-mono text-mono-md">
+        </div>
+        <button id="verify-pwd-btn" type="button" class="mt-1 h-10 w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">본인인증 후 비밀번호 재설정</button>
+      </div>
+
+      <!-- Step 2: New Password -->
+      <div id="pwd-step-2" hidden class="flex flex-col gap-3">
+        <p class="font-body text-body-sm text-light-secondary bg-light-secondary-container px-3 py-2 rounded">본인인증이 완료되었습니다. 새 비밀번호를 입력해 주세요.</p>
+        <div class="flex flex-col gap-1">
+          <label for="reset-new-pw" class="font-label text-label-md text-light-on-surface">새 비밀번호</label>
+          <input id="reset-new-pw" type="password" placeholder="최소 8자, 숫자·대소문자·특수문자 조합" class="h-10 px-3 rounded border border-light-outline-variant font-body text-body-sm">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="reset-confirm-pw" class="font-label text-label-md text-light-on-surface">새 비밀번호 확인</label>
+          <input id="reset-confirm-pw" type="password" placeholder="새 비밀번호 재입력" class="h-10 px-3 rounded border border-light-outline-variant font-body text-body-sm">
+        </div>
+        <button id="save-new-pw-btn" type="button" class="mt-1 h-10 w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">비밀번호 변경 완료</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Unlock Request Modal (/web/user/req/unlock) -->
+  <div id="unlock-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="unlock-modal-title" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="unlock-modal-title" class="font-title text-title-lg text-light-on-surface">계정 잠금 해제 요청</h2>
+        <button id="close-unlock-btn" type="button" aria-label="닫기" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="font-body text-body-sm text-light-on-surface-variant">로그인 연속 실패로 계정이 잠긴 경우 본인 확인 정보를 입력해 해제를 요청하세요.</p>
+        <div class="flex flex-col gap-1"><label for="unlock-company" class="font-label text-label-md">회사코드</label><input id="unlock-company" type="text" placeholder="회사코드 입력" class="h-10 px-3 rounded border border-light-outline-variant font-mono text-mono-md"></div>
+        <div class="flex flex-col gap-1"><label for="unlock-id" class="font-label text-label-md">아이디</label><input id="unlock-id" type="text" placeholder="아이디 입력" class="h-10 px-3 rounded border border-light-outline-variant font-mono text-mono-md"></div>
+        <div class="flex flex-col gap-1"><label for="unlock-name" class="font-label text-label-md">사용자명</label><input id="unlock-name" type="text" placeholder="이름 입력" class="h-10 px-3 rounded border border-light-outline-variant font-body text-body-sm"></div>
+        <div class="flex flex-col gap-1"><label for="unlock-hp" class="font-label text-label-md">휴대폰번호</label><input id="unlock-hp" type="tel" placeholder="010-0000-0000" class="h-10 px-3 rounded border border-light-outline-variant font-mono text-mono-md"></div>
+        <button id="submit-unlock-btn" type="button" class="mt-1 h-10 w-full rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">잠금 해제 요청</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal (/privacy) -->
+  <div id="privacy-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/40 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="privacy-modal-title" class="font-title text-title-lg text-light-on-surface">개인정보처리방침</h2>
+        <button id="close-privacy-btn" type="button" aria-label="닫기" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant leading-relaxed">
+        <p>(주)이노카(이하 "회사")는 K-FMS 통합 차량 매니지먼트 관제 시스템 이용자의 개인정보 및 위치정보를 관련 법령에 따라 안전하게 보호합니다.</p>
+        <p>1. 수집 항목: 회사코드, 아이디, 성명, 연락처, 차량 단말 위치 및 운행 기록</p>
+        <p>2. 보유 기간: 서비스 이용 계약 종료 시까지 (관계 법령에 따른 보존 기간 준수)</p>
+        <p>3. 문의처: 고객센터 1599-2737 · gps@innoca.com</p>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-light-outline-variant">
+        <button id="confirm-privacy-btn" type="button" class="h-9 px-5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Toast -->
+  <div id="login-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-toast-surface text-on-toast-surface flex items-center gap-2 shadow-lg">
+    <span class="material-symbols-outlined text-base text-brand-mint" aria-hidden="true">check_circle</span>
+    <span id="login-toast-msg" class="font-label text-label-md">처리되었습니다.</span>
+  </div>
+
+  <script>
+    (function () {
+      const companyEl = document.getElementById('login-company');
+      const idEl = document.getElementById('login-id');
+      const pwEl = document.getElementById('login-pw');
+      const errEl = document.getElementById('login-error-msg');
+      const toggleBtn = document.getElementById('toggle-pw-btn');
+      const toggleIcon = document.getElementById('toggle-pw-icon');
+      const toastEl = document.getElementById('login-toast');
+      const toastMsg = document.getElementById('login-toast-msg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(window.__loginToastTimer);
+        window.__loginToastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isPwd = pwEl.type === 'password';
+        pwEl.type = isPwd ? 'text' : 'password';
+        toggleIcon.textContent = isPwd ? 'visibility_off' : 'visibility';
+      });
+
+      function validateLoginInputs() {
+        if (!companyEl.value.trim() || !idEl.value.trim() || !pwEl.value.trim()) {
+          errEl.hidden = false;
+          return false;
+        }
+        errEl.hidden = true;
+        return true;
+      }
+
+      document.getElementById('login-submit-btn').addEventListener('click', (e) => {
+        if (!validateLoginInputs()) {
+          e.preventDefault();
+        }
+      });
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateLoginInputs()) return;
+        document.getElementById('login-submit-btn').click();
+      });
+
+      // Account Unlock Modal
+      const unlockModal = document.getElementById('unlock-modal-backdrop');
+      document.getElementById('open-unlock-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        unlockModal.hidden = false;
+      });
+      document.getElementById('close-unlock-btn').addEventListener('click', () => { unlockModal.hidden = true; });
+      unlockModal.addEventListener('click', (e) => { if (e.target === unlockModal) unlockModal.hidden = true; });
+      document.getElementById('submit-unlock-btn').addEventListener('click', () => {
+        const c = document.getElementById('unlock-company').value.trim();
+        const uid = document.getElementById('unlock-id').value.trim();
+        const nm = document.getElementById('unlock-name').value.trim();
+        const hp = document.getElementById('unlock-hp').value.trim();
+        if (!c || !uid || !nm || !hp) {
+          showToast('모든 본인 확인 정보를 입력해 주세요.');
+          return;
+        }
+        unlockModal.hidden = true;
+        showToast('계정 잠금 해제 요청이 접수되었습니다.');
+      });
+
+      // Notice Modal
+      const noticeModal = document.getElementById('notice-modal-backdrop');
+      document.getElementById('open-notice-btn').addEventListener('click', () => { noticeModal.hidden = false; });
+      document.getElementById('close-notice-btn').addEventListener('click', () => { noticeModal.hidden = true; });
+      document.getElementById('confirm-notice-btn').addEventListener('click', () => {
+        noticeModal.hidden = true;
+        if (document.getElementById('notice-hide-today-chk').checked) {
+          showToast('오늘 하루 공지사항을 표시하지 않습니다.');
+        }
+      });
+      noticeModal.addEventListener('click', (e) => { if (e.target === noticeModal) noticeModal.hidden = true; });
+
+      // Password Reset Modal (2-Step)
+      const pwdModal = document.getElementById('pwd-modal-backdrop');
+      const pwdStep1 = document.getElementById('pwd-step-1');
+      const pwdStep2 = document.getElementById('pwd-step-2');
+      function resetPwdModal() {
+        pwdStep1.hidden = false;
+        pwdStep2.hidden = true;
+      }
+      document.getElementById('open-pwd-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        resetPwdModal();
+        pwdModal.hidden = false;
+      });
+      document.getElementById('close-pwd-btn').addEventListener('click', () => { pwdModal.hidden = true; });
+      pwdModal.addEventListener('click', (e) => { if (e.target === pwdModal) pwdModal.hidden = true; });
+      document.getElementById('verify-pwd-btn').addEventListener('click', () => {
+        const c = document.getElementById('reset-company').value.trim();
+        const uid = document.getElementById('reset-id').value.trim();
+        if (!c || !uid) {
+          showToast('회사코드와 아이디를 모두 입력해 주세요.');
+          return;
+        }
+        pwdStep1.hidden = true;
+        pwdStep2.hidden = false;
+      });
+      document.getElementById('save-new-pw-btn').addEventListener('click', () => {
+        const npw = document.getElementById('reset-new-pw').value;
+        const cpw = document.getElementById('reset-confirm-pw').value;
+        if (npw.length < 8 || npw !== cpw) {
+          showToast('비밀번호가 8자 이상이며 서로 일치해야 합니다.');
+          return;
+        }
+        pwdModal.hidden = true;
+        showToast('비밀번호가 성공적으로 재설정되었습니다.');
+      });
+
+      // Privacy Modal & Footer Links
+      const privacyModal = document.getElementById('privacy-modal-backdrop');
+      document.getElementById('open-privacy-btn').addEventListener('click', () => { privacyModal.hidden = false; });
+      document.getElementById('close-privacy-btn').addEventListener('click', () => { privacyModal.hidden = true; });
+      document.getElementById('confirm-privacy-btn').addEventListener('click', () => { privacyModal.hidden = true; });
+      privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) privacyModal.hidden = true; });
+
+      document.getElementById('footer-store-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('이노카 스마트스토어로 이동합니다.');
+      });
+      document.getElementById('footer-blog-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        showToast('이노카 공식 블로그로 이동합니다.');
+      });
+    })();
+  </script>
+</body>
+</html>
